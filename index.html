@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Магия покупок - Волшебный мир шопинга</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%239933ff'/%3E%3Cpath d='M30 40 L70 40 L65 70 L35 70 L30 40' fill='%23ff99cc' opacity='0.8'/%3E%3Ccircle cx='40' cy='30' r='5' fill='%23ffcc00'/%3E%3Ccircle cx='60' cy='30' r='5' fill='%23ffcc00'/%3E%3C/svg%3E">
+</head>
+<body>
+    <div class="magic-background">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+        <div class="clouds"></div>
+        <div class="magic-sparkles"></div>
+        <div class="floating-crystals"></div>
+        <div class="magic-portals"></div>
+        <div class="rainbow"></div>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="showSection('home')">
+                <h1>✨ Магия покупок</h1>
+                <span class="magic-subtitle">Волшебный мир шопинга</span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" onclick="showSection('home')" class="active" id="nav-home">🏠 Главная</a></li>
+                    <li><a href="#" onclick="showSection('catalog')" id="nav-catalog">📦 Каталог</a></li>
+                    <li><a href="#" onclick="showSection('sales')" id="nav-sales">🔥 Акции</a></li>
+                    <li><a href="#" onclick="showSection('favorites')" id="nav-favorites">❤️ Избранное</a></li>
+                    <li><a href="#" onclick="showSection('contacts')" id="nav-contacts">📞 Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="favorites-icon" onclick="showSection('favorites')">
+                    ❤️ <span id="favoritesCount">0</span>
+                </div>
+                <div class="cart-icon" onclick="toggleCart()">
+                    🛒 <span id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>🛍️ Волшебная корзина</h2>
+            <button onclick="toggleCart()" class="close-btn">×</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-total">
+            <strong>Итого: <span id="cartTotal">0</span> ₽</strong>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">✨ Совершить волшебство</button>
+    </div>
+
+    <main>
+        <!-- Главная страница -->
+        <section id="home-section" class="section active">
+            <div class="hero">
+                <h2 class="magic-text">🌟 Добро пожаловать в мир волшебного шопинга!</h2>
+                <p class="magic-description">Откройте для себя лучшие товары по самым выгодным ценам</p>
+                <div class="magic-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">довольных клиентов</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">волшебных товаров</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">магическая поддержка</span>
+                    </div>
+                </div>
+                <button class="hero-btn" onclick="showSection('catalog')">Начать волшебство 🪄</button>
+            </div>
+            
+            <div class="features">
+                <h3>✨ Почему мы волшебные?</h3>
+                <div class="features-grid">
+                    <div class="feature-card magic-card">
+                        <div class="feature-icon">🚚</div>
+                        <h4>Бесплатная доставка</h4>
+                        <p>При заказе от 5000 ₽</p>
+                        <div class="magic-glow"></div>
+                    </div>
+                    <div class="feature-card magic-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h4>Гарантия качества</h4>
+                        <p>100% оригинальные товары</p>
+                        <div class="magic-glow"></div>
+                    </div>
+                    <div class="feature-card magic-card">
+                        <div class="feature-icon">⚡</div>
+                        <h4>Быстрая обработка</h4>
+                        <p>Отправка в день заказа</p>
+                        <div class="magic-glow"></div>
+                    </div>
+                    <div class="feature-card magic-card">
+                        <div class="feature-icon">💳</div>
+                        <h4>Удобная оплата</h4>
+                        <p>Все способы оплаты</p>
+                        <div class="magic-glow"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="popular-products">
+                <h3>🌟 Популярные волшебные товары</h3>
+                <div class="products-grid" id="popularProducts"></div>
+            </div>
+
+            <div class="magic-reviews">
+                <h3>🗣️ Волшебные отзывы</h3>
+                <div class="reviews-slider">
+                    <div class="review-card">
+                        <div class="review-avatar">👤</div>
+                        <p class="review-text">"Лучший магазин! Товары просто волшебные, доставка быстрая!"</p>
+                        <p class="review-author">- Анна, Москва</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-avatar">👤</div>
+                        <p class="review-text">"Заказываю уже 5 раз, всегда все отлично. Рекомендую!"</p>
+                        <p class="review-author">- Дмитрий, СПб</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-avatar">👤</div>
+                        <p class="review-text">"Отличное качество, приятные цены. Спасибо за волшебство!"</p>
+                        <p class="review-author">- Елена, Казань</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Каталог товаров -->
+        <section id="catalog-section" class="section">
+            <div class="catalog-header magic-header">
+                <h2>📦 Волшебный каталог</h2>
+                <div class="catalog-filters">
+                    <select id="categoryFilter" onchange="filterProducts()">
+                        <option value="all">Все категории</option>
+                        <option value="smartphones">📱 Смартфоны</option>
+                        <option value="laptops">💻 Ноутбуки</option>
+                        <option value="audio">🎧 Аудио</option>
+                        <option value="wearables">⌚ Носимые устройства</option>
+                        <option value="tablets">📱 Планшеты</option>
+                        <option value="cameras">📷 Фотоаппараты</option>
+                        <option value="gaming">🎮 Игровые приставки</option>
+                        <option value="tv">📺 Телевизоры</option>
+                    </select>
+                    <select id="sortFilter" onchange="sortProducts()">
+                        <option value="default">✨ По умолчанию</option>
+                        <option value="priceAsc">💰 Цена: по возрастанию</option>
+                        <option value="priceDesc">💰 Цена: по убыванию</option>
+                        <option value="nameAsc">📝 Название: А-Я</option>
+                        <option value="nameDesc">📝 Название: Я-А</option>
+                    </select>
+                    <input type="text" id="searchInput" placeholder="🔮 Поиск волшебных товаров..." oninput="searchProducts()">
+                </div>
+            </div>
+            <div class="products-grid" id="catalogProducts"></div>
+        </section>
+
+        <!-- Акции -->
+        <section id="sales-section" class="section">
+            <h2>🔥 Волшебные предложения</h2>
+            <div class="sales-banners">
+                <div class="sale-banner magic-sale">
+                    <div class="sale-content">
+                        <h3>✨ Скидка 20%</h3>
+                        <p>На первую покупку</p>
+                        <button class="sale-btn" onclick="applyPromoCode('WELCOME20')">Активировать</button>
+                    </div>
+                </div>
+                <div class="sale-banner magic-sale">
+                    <div class="sale-content">
+                        <h3>⚡ -30% на технику</h3>
+                        <p>При покупке от 10000 ₽</p>
+                        <button class="sale-btn" onclick="applyPromoCode('TECH30')">Активировать</button>
+                    </div>
+                </div>
+                <div class="sale-banner magic-sale">
+                    <div class="sale-content">
+                        <h3>🎁 2=3</h3>
+                        <p>Третий товар в подарок</p>
+                        <button class="sale-btn" onclick="applyPromoCode('GIFT2026')">Активировать</button>
+                    </div>
+                </div>
+            </div>
+            <div class="sale-products">
+                <h3>✨ Товары с волшебной скидкой</h3>
+                <div class="products-grid" id="saleProducts"></div>
+            </div>
+        </section>
+
+        <!-- Избранное -->
+        <section id="favorites-section" class="section">
+            <h2>❤️ Мои волшебные желания</h2>
+            <div class="favorites-header">
+                <button class="clear-favorites-btn" onclick="clearFavorites()">Очистить желания</button>
+            </div>
+            <div class="products-grid" id="favoritesProducts"></div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contacts-section" class="section">
+            <h2>📞 Свяжитесь с нами</h2>
+            <div class="contacts-container">
+                <div class="contact-info">
+                    <div class="contact-card magic-contact">
+                        <div class="contact-icon">📍</div>
+                        <h3>Волшебный адрес</h3>
+                        <p>г. Москва, ул. Тверская, д. 1</p>
+                    </div>
+                    <div class="contact-card magic-contact">
+                        <div class="contact-icon">📱</div>
+                        <h3>Телефон</h3>
+                        <p>+7 (999) 123-45-67</p>
+                        <p>+7 (495) 765-43-21</p>
+                    </div>
+                    <div class="contact-card magic-contact">
+                        <div class="contact-icon">✉️</div>
+                        <h3>Email</h3>
+                        <p>info@magia-shop.ru</p>
+                        <p>support@magia-shop.ru</p>
+                    </div>
+                    <div class="contact-card magic-contact">
+                        <div class="contact-icon">⏰</div>
+                        <h3>Режим работы</h3>
+                        <p>Пн-Пт: 9:00 - 21:00</p>
+                        <p>Сб-Вс: 10:00 - 20:00</p>
+                    </div>
+                </div>
+                <div class="feedback-form magic-form">
+                    <h3>✉️ Отправьте нам письмо</h3>
+                    <form id="contactForm" onsubmit="sendMessage(event)">
+                        <input type="text" placeholder="Ваше волшебное имя" required>
+                        <input type="email" placeholder="Ваш Email" required>
+                        <textarea placeholder="Ваше волшебное сообщение" rows="5" required></textarea>
+                        <button type="submit">Отправить сообщение ✨</button>
+                    </form>
+                </div>
+                <div class="map magic-map">
+                    <h3>🗺️ Мы на карте волшебного мира</h3>
+                    <div class="map-placeholder">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.223477155306!2d37.6153!3d55.7569!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a5a738fa419%3A0x7c7b9e5bc9c5c5!2sTverskaya%20St%2C%201%2C%20Moscow%2C%20Russia!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
